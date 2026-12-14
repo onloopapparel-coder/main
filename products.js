@@ -27,6 +27,7 @@ const PRODUCTS = [
     price: 4995,
     sizes: ["S", "M", "L"],
     image: "images/midnightblue.jpg",
+    sizeChart: "images/sizechart.png",
     description: "Unisex style designed for an oversized, boxy look.",
   },
     {
@@ -37,6 +38,7 @@ const PRODUCTS = [
     price: 4995,
     sizes: ["S", "M", "L"],
     image: "images/merlot.jpg",
+      sizeChart: "images/sizechart.png",
     description: "Unisex style designed for an oversized, boxy look.",
   },
   
@@ -48,6 +50,7 @@ const PRODUCTS = [
     price: 4995,
     sizes: ["S", "M", "L"],
     image: "images/oatmeal.jpg",
+      sizeChart: "images/sizechart.png",
     description: "Unisex style designed for an oversized, boxy look.",
   },
   
@@ -59,6 +62,7 @@ const PRODUCTS = [
     price: 4995,
     sizes: ["S", "M", "L"],
     image: "images/kohlblack.jpg",
+      sizeChart: "images/sizechart.png",
     description: "Unisex style designed for an oversized, boxy look.",
   },
 
