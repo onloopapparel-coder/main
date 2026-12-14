@@ -234,11 +234,13 @@
     $("bag-count").textContent = bag.reduce((n, l) => n + l.qty, 0);
   }
 
+    let area = "";   // "Karachi" or "Other", chosen at checkout
+
   function totals() {
     const subtotal = bag.reduce((s, l) => s + find(l.id).price * l.qty, 0);
-    const free = SHOP.freeDeliveryOver && subtotal >= SHOP.freeDeliveryOver;
-    const delivery = bag.length && !free ? SHOP.deliveryFee : 0;
-    return { subtotal, delivery, total: subtotal + delivery };
+    const fee = area === "Karachi" ? SHOP.deliveryKarachi : area === "Other" ? SHOP.deliveryOtherCities : null;
+    const delivery = bag.length ? fee : 0;
+    return { subtotal, delivery, total: subtotal + (delivery || 0) };
   }
 
   // ---------- Shop grid ----------
@@ -339,30 +341,44 @@
     $("totals").innerHTML = totalsHtml() + `<button class="btn" onclick="renderCheckout()">Checkout · Cash on delivery</button>`;
   }
 
-  function totalsHtml() {
+   function totalsHtml() {
     const t = totals();
+    const unknown = t.delivery === null;
     return `
       <div><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
-      <div><span>Delivery</span><span>${t.delivery ? money(t.delivery) : "Free"}</span></div>
-      <div class="grand"><span>Total (pay on delivery)</span><span>${money(t.total)}</span></div>`;
+      <div><span>Delivery</span><span>${unknown ? `${money(SHOP.deliveryKarachi)} Karachi · ${money(SHOP.deliveryOtherCities)} elsewhere` : money(t.delivery)}</span></div>
+      <div class="grand"><span>Total (pay on delivery)</span><span>${unknown ? money(t.subtotal) + " + delivery" : money(t.total)}</span></div>`;
   }
 
   // ---------- Checkout ----------
-  function renderCheckout() {
+    function renderCheckout() {
     $("drawer-title").textContent = "Delivery details";
     $("drawer-body").innerHTML = `
       <form id="order-form" onsubmit="placeOrder(event)">
         <label>Full name</label><input name="name" required autocomplete="name">
         <label>Phone (for delivery call)</label><input name="phone" required type="tel" placeholder="03XX XXXXXXX" pattern="[0-9+\\s-]{10,15}">
         <label>Email (optional, for confirmation)</label><input name="email" type="email" autocomplete="email">
+        <label>Delivery area</label>
+        <select name="area" required onchange="setArea(this.value)">
+          <option value="" disabled ${area ? "" : "selected"}>Choose…</option>
+          <option value="Karachi" ${area === "Karachi" ? "selected" : ""}>Karachi · ${money(SHOP.deliveryKarachi)} delivery</option>
+          <option value="Other" ${area === "Other" ? "selected" : ""}>Rest of Pakistan · ${money(SHOP.deliveryOtherCities)} delivery</option>
+        </select>
         <label>City</label><input name="city" required autocomplete="address-level2">
         <label>Full address</label><textarea name="address" rows="3" required autocomplete="street-address"></textarea>
         <label>Notes (optional)</label><input name="notes">
         <div class="cod"><b>Cash on delivery.</b> No card needed. We'll call to confirm before dispatch, and you pay the rider when it arrives.</div>
       </form>`;
-    $("totals").innerHTML = totalsHtml() +
+    $("totals").innerHTML = `<div id="sums">${totalsHtml()}</div>` +
       `<button class="btn" form="order-form" id="place-btn">Place order</button>
        <p class="note" style="text-align:center"><a href="#" onclick="renderBag();return false" style="text-decoration:underline">Back to bag</a></p>`;
+  }
+
+  function setArea(v) {
+    area = v;
+    const city = document.querySelector("#order-form [name=city]");
+    if (v === "Karachi" && !city.value) city.value = "Karachi";
+    $("sums").innerHTML = totalsHtml();
   }
 
   async function placeOrder(e) {
