@@ -13,8 +13,7 @@ const SHOP = {
   instagram: "https://instagram.com/onloopapparel",
 
   currency: "Rs",
-  deliveryKarachi: 300,
-  deliveryOtherCities: 500
+  deliveryFee: 400,
 };
 
 // One block per product. Copy a block to add a new one.
