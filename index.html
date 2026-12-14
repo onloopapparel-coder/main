@@ -97,6 +97,11 @@
   .sizes { display: flex; gap: 8px; margin: 10px 0 28px; flex-wrap: wrap; }
   .sizes button { width: 52px; height: 44px; border: 1px solid var(--line); font-size: 13px; }
   .sizes button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+   
+  /* Size guide in product popup */
+  .size-link { font-size: 12px; color: var(--muted); text-decoration: underline; }
+  .modal .chart { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; margin: -12px 0 28px; border: 1px solid var(--line); }
+  .modal .chart[hidden] { display: none; }
   .close { position: absolute; top: 14px; right: 16px; font-size: 26px; line-height: 1; z-index: 2; }
   .note { margin-top: 16px; font-size: 12px; color: var(--muted); }
 
@@ -278,8 +283,9 @@
         <p class="eyebrow" style="margin-bottom:16px">${p.colour}</p>
         <p class="price">${money(p.price)}</p>
         <p class="desc">${p.description}</p>
-        <p class="eyebrow">Size</p>
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><p class="eyebrow">Size</p>${p.sizeChart ? `<button class="size-link" onclick="$('chart').hidden = !$('chart').hidden">Size guide</button>` : ""}</div>
         <div class="sizes">${p.sizes.map((s) => `<button onclick="pickSize(this,'${s}')" class="${s === chosenSize ? "on" : ""}">${s}</button>`).join("")}</div>
+               ${p.sizeChart ? `<img id="chart" class="chart" src="${p.sizeChart}" alt="Size chart" hidden>` : ""}
         <button class="btn" id="add-btn" onclick="addToBag('${p.id}')" ${p.soldOut || !chosenSize ? "disabled" : ""}>
           ${p.soldOut ? "Sold out" : chosenSize ? "Add to bag" : "Select a size"}
         </button>
