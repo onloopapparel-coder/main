@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ON LOOP — Made to be worn on repeat</title>
-<meta name="description" content="ON LOOP. Premium embroidered essentials, made in Pakistan. Cash on delivery nationwide.">
+<meta name="description" content="ON LOOP. Premium embroidered essentials, made in Pakistan. Cash on delivery or bank transfer, nationwide.">
 <link rel="icon" href="images/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -98,6 +98,17 @@
   .sizes button { width: 52px; height: 44px; border: 1px solid var(--line); font-size: 13px; }
   .sizes button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
    
+  /* Photo gallery in product popup */
+  .gallery { position: relative; overflow: hidden; }
+  .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; height: 100%; }
+  .slides::-webkit-scrollbar { display: none; }
+  .slides img { flex: 0 0 100%; scroll-snap-align: start; }
+  .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; background: rgba(251,250,248,.85); font-size: 22px; line-height: 1; z-index: 1; }
+  .arrow.prev { left: 12px; } .arrow.next { right: 12px; }
+  .dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 6px; }
+  .dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.5); }
+  .dots span.on { background: #fff; }
+
   /* Size guide in product popup */
   .size-link { font-size: 12px; color: var(--muted); text-decoration: underline; }
   .modal .chart { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; margin: -12px 0 28px; border: 1px solid var(--line); }
@@ -117,6 +128,7 @@
   .remove { font-size: 12px; color: var(--muted); text-decoration: underline; align-self: start; }
   .totals { padding: 20px 24px; border-top: 1px solid var(--line); font-size: 14px; }
   .totals div { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .totals #sums { display: block; margin: 0; }
   .totals .grand { font-size: 17px; font-weight: 500; margin: 10px 0 18px; }
   .totals .btn { width: 100%; text-align: center; }
   .empty { padding: 60px 0; text-align: center; color: var(--muted); }
@@ -124,6 +136,9 @@
   form label { display: block; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
   form input, form textarea, form select { width: 100%; padding: 13px 14px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 15px; border-radius: 0; }
   form input:focus, form textarea:focus { outline: 1px solid var(--ink); border-color: var(--ink); }
+  form label.pay { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; padding: 13px 14px; border: 1px solid var(--line); background: #fff; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--ink); cursor: pointer; }
+  form label.pay:has(input:checked) { border-color: var(--ink); }
+  form label.pay input { width: auto; padding: 0; accent-color: var(--ink); }
   .cod { margin-top: 22px; padding: 16px; background: var(--bg); font-size: 13px; }
   .done { text-align: center; padding: 64px 8px; }
   .done img { width: 90px; margin: 0 auto 24px; }
@@ -148,7 +163,7 @@
 </head>
 <body>
 
-<div class="announce">Cash on delivery across Pakistan</div>
+<div class="announce">Cash on delivery or bank transfer across Pakistan</div>
 
 <header>
   <nav class="wrap">
@@ -195,7 +210,7 @@
 </section>
 
 <div class="promises">
-  <div><h4>Cash on delivery and online payments</h4><p>Pay when your order arrives. No card needed.</p></div>
+  <div><h4>Cash on delivery and online payments</h4><p>Pay cash when your order arrives, or by bank transfer.</p></div>
   <div><h4>Nationwide shipping</h4><p>Delivered in 3–5 working days.</p></div>
 </div>
 
@@ -278,7 +293,7 @@
     chosenSize = p.sizes.length === 1 ? p.sizes[0] : null;
     $("modal").innerHTML = `
       <button class="close" onclick="closeAll()" aria-label="Close">×</button>
-      <img src="${p.image}" alt="${p.name}">
+      ${galleryHtml(p)}
       <div class="body">
         <p class="eyebrow">${p.category}</p>
         <h3>${p.name}</h3>
@@ -291,9 +306,31 @@
         <button class="btn" id="add-btn" onclick="addToBag('${p.id}')" ${p.soldOut || !chosenSize ? "disabled" : ""}>
           ${p.soldOut ? "Sold out" : chosenSize ? "Add to bag" : "Select a size"}
         </button>
-        <p class="note">Cash on delivery · Delivered in 3–5 working days</p>
+        <p class="note">Cash on delivery or bank transfer · Delivered in 3–5 working days</p>
       </div>`;
     show("modal");
+  }
+
+  function galleryHtml(p) {
+    const pics = p.images && p.images.length ? p.images : [p.image];
+    const extras = pics.length > 1 ? `
+      <button class="arrow prev" onclick="slide(-1)" aria-label="Previous photo">‹</button>
+      <button class="arrow next" onclick="slide(1)" aria-label="Next photo">›</button>
+      <div class="dots" id="dots">${pics.map((_, i) => `<span class="${i === 0 ? "on" : ""}"></span>`).join("")}</div>` : "";
+    return `<div class="gallery"><div class="slides" id="slides" onscroll="updateDots()">${pics.map((src) => `<img src="${src}" alt="${p.name}">`).join("")}</div>${extras}</div>`;
+  }
+
+  function slide(d) {
+    const s = $("slides"), n = s.children.length;
+    const i = Math.round(s.scrollLeft / s.clientWidth);
+    s.scrollTo({ left: ((i + d + n) % n) * s.clientWidth, behavior: "smooth" });
+  }
+
+  function updateDots() {
+    const s = $("slides"), dots = $("dots");
+    if (!dots) return;
+    const i = Math.round(s.scrollLeft / s.clientWidth);
+    [...dots.children].forEach((el, j) => el.classList.toggle("on", j === i));
   }
 
   function pickSize(el, s) {
@@ -338,7 +375,7 @@
           <div style="text-align:right">${money(p.price * l.qty)}</div>
         </div>`;
     }).join("");
-    $("totals").innerHTML = totalsHtml() + `<button class="btn" onclick="renderCheckout()">Checkout · Cash on delivery</button>`;
+    $("totals").innerHTML = totalsHtml() + `<button class="btn" onclick="renderCheckout()">Checkout</button>`;
   }
 
    function totalsHtml() {
@@ -347,7 +384,7 @@
     return `
       <div><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
       <div><span>Delivery</span><span>${unknown ? `${money(SHOP.deliveryKarachi)} Karachi · ${money(SHOP.deliveryOtherCities)} elsewhere` : money(t.delivery)}</span></div>
-      <div class="grand"><span>Total (pay on delivery)</span><span>${unknown ? money(t.subtotal) + " + delivery" : money(t.total)}</span></div>`;
+      <div class="grand"><span>Total</span><span>${unknown ? money(t.subtotal) + " + delivery" : money(t.total)}</span></div>`;
   }
 
   // ---------- Checkout ----------
@@ -367,12 +404,26 @@
         <label>City</label><input name="city" required autocomplete="address-level2">
         <label>Full address</label><textarea name="address" rows="3" required autocomplete="street-address"></textarea>
         <label>Notes (optional)</label><input name="notes">
-        <div class="cod"><b>Cash on delivery.</b> No card needed. We'll call to confirm before dispatch, and you pay the rider when it arrives.</div>
+        <label>Payment</label>
+        <label class="pay"><input type="radio" name="payment" value="Cash on delivery" onchange="setPayment(this.value)" ${payment === "Cash on delivery" ? "checked" : ""}> Cash on delivery</label>
+        <label class="pay"><input type="radio" name="payment" value="Bank transfer" onchange="setPayment(this.value)" ${payment === "Bank transfer" ? "checked" : ""}> Bank transfer</label>
+        <div class="cod" id="pay-note">${payNote()}</div>
       </form>`;
     $("totals").innerHTML = `<div id="sums">${totalsHtml()}</div>` +
       `<button class="btn" form="order-form" id="place-btn">Place order</button>
        <p class="note" style="text-align:center"><a href="#" onclick="renderBag();return false" style="text-decoration:underline">Back to bag</a></p>`;
   }
+
+  let payment = "Cash on delivery";
+  const waNumber = () => SHOP.whatsapp ? `+${SHOP.whatsapp.slice(0, 2)} ${SHOP.whatsapp.slice(2, 5)} ${SHOP.whatsapp.slice(5)}` : SHOP.email;
+
+  function payNote() {
+    return payment === "Bank transfer"
+      ? `<b>Bank transfer.</b> After you place your order, message us on WhatsApp at ${waNumber()} for our bank details. Use your order number as the payment reference.`
+      : `<b>Cash on delivery.</b> No card needed. We'll call to confirm before dispatch, and you pay the rider when it arrives.`;
+  }
+
+  function setPayment(v) { payment = v; $("pay-note").innerHTML = payNote(); }
 
   function setArea(v) {
     area = v;
@@ -414,7 +465,7 @@
   }
 
   function orderText(o) {
-    return `New ON LOOP order ${o.orderId}\n\nName: ${o.name}\nPhone: ${o.phone}\nEmail: ${o.email || "-"}\nCity: ${o.city}\nAddress: ${o.address}\nNotes: ${o.notes || "-"}\n\nItems: ${o.items}\nTotal (COD): ${money(o.total)}`;
+    return `New ON LOOP order ${o.orderId}\n\nName: ${o.name}\nPhone: ${o.phone}\nEmail: ${o.email || "-"}\nCity: ${o.city}\nAddress: ${o.address}\nNotes: ${o.notes || "-"}\n\nItems: ${o.items}\nDelivery: ${money(o.delivery)} (${o.area === "Karachi" ? "Karachi" : "outside Karachi"})\nTotal: ${money(o.total)}\nPayment: ${o.payment}`;
   }
 
   function emailOrder(o) {
@@ -422,15 +473,19 @@
   }
 
   function showConfirmation(o) {
+    const bank = o.payment === "Bank transfer";
     $("drawer-title").textContent = "Order placed";
     $("drawer-body").innerHTML = `
       <div class="done">
         <img src="images/mark.png" alt="">
         <h3>Thank you, ${o.name.split(" ")[0]}.</h3>
-        <p>Your order <b>${o.orderId}</b> is in. We'll call ${o.phone} to confirm, then you'll pay <b>${money(o.total)}</b> in cash when it arrives.</p>
+        ${bank
+          ? `<p>Your order <b>${o.orderId}</b> is in. To pay <b>${money(o.total)}</b> by bank transfer, message us on WhatsApp at ${waNumber()} and we'll send our bank details. Please use <b>${o.orderId}</b> as the payment reference.</p>`
+          : `<p>Your order <b>${o.orderId}</b> is in. We'll call ${o.phone} to confirm, then you'll pay <b>${money(o.total)}</b> in cash when it arrives.</p>`}
       </div>`;
+    const waText = orderText(o) + (bank ? "\n\nI'd like to pay by bank transfer. Please send your bank details." : "");
     $("totals").innerHTML = (SHOP.whatsapp
-      ? `<a class="btn" style="margin-bottom:10px" target="_blank" href="https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(orderText(o))}">Also confirm on WhatsApp</a>`
+      ? `<a class="btn" style="margin-bottom:10px" target="_blank" href="https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(waText)}">${bank ? "Get bank details on WhatsApp" : "Also confirm on WhatsApp"}</a>`
       : "") + `<button class="btn light" style="border:1px solid var(--ink);width:100%" onclick="closeAll()">Continue shopping</button>`;
   }
 
