@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ON LOOP — Made to be worn on repeat</title>
+<meta name="description" content="ON LOOP. Premium embroidered essentials, made in Pakistan. Cash on delivery nationwide.">
+<link rel="icon" href="images/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f2f0ec; --paper: #fbfaf8; --ink: #121212; --muted: #77746f;
+    --line: #dcd8d1; --dark: #161718;
+    --wide: 0.32em;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Archivo", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow { font-size: 11px; letter-spacing: var(--wide); text-transform: uppercase; color: var(--muted); }
+  .btn { display: inline-block; padding: 16px 30px; background: var(--ink); color: #fff; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; transition: opacity .2s; }
+  .btn:hover { opacity: .82; }
+  .btn.light { background: #fff; color: var(--ink); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; }
+
+  /* Top bar + nav */
+  .announce { background: var(--dark); color: #e9e6e0; text-align: center; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; padding: 10px 16px; }
+  header { position: sticky; top: 0; z-index: 20; background: rgba(242,240,236,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  nav .links { display: flex; gap: 32px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; }
+  .logo img { height: 34px; width: auto; }
+  .bag-btn { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; }
+  .bag-btn span { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 6px; border-radius: 11px; background: var(--ink); color: #fff; font-size: 11px; letter-spacing: 0; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; min-height: calc(100vh - 106px); }
+  .hero-img { background: url(images/hero.jpg) center 25% / cover; min-height: 420px; }
+  .hero-text { display: flex; flex-direction: column; justify-content: center; padding: 64px clamp(24px, 6vw, 96px); background: var(--dark); color: #f2f0ec; }
+  .hero-text img { width: 180px; margin-bottom: 48px; }
+  .hero-text h1 { font-weight: 500; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 20px; }
+  .hero-text p { color: #b8b4ad; max-width: 380px; margin-bottom: 40px; }
+
+  /* Shop */
+  section { padding: 96px 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+  .section-head h2 { font-weight: 500; font-size: 32px; letter-spacing: -0.01em; margin-top: 8px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters button { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; letter-spacing: 0.08em; transition: all .2s; }
+  .filters button.on, .filters button:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 20px; }
+  .card { text-align: left; }
+  .card .ph { position: relative; aspect-ratio: 4/5; overflow: hidden; background: #e3e0da; margin-bottom: 14px; }
+  .card .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .card:hover .ph img { transform: scale(1.04); }
+  .tag { position: absolute; top: 12px; left: 12px; background: var(--paper); padding: 5px 10px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .card.out .ph img { opacity: .55; }
+  .card h3 { font-weight: 500; font-size: 15px; }
+  .card .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+  .card .meta b { color: var(--ink); font-weight: 500; }
+
+  /* Story */
+  .story { background: var(--paper); }
+  .story .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .story img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .story h2 { font-weight: 500; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 12px 0 20px; }
+  .story p { color: var(--muted); max-width: 460px; }
+  .pillars { margin-top: 32px; border-top: 1px solid var(--line); }
+  .pillars div { display: grid; grid-template-columns: 140px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+
+  /* Promises */
+  .promises { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .promises div { padding: 40px 24px; text-align: center; border-right: 1px solid var(--line); }
+  .promises div:last-child { border-right: 0; }
+  .promises h4 { font-weight: 500; font-size: 15px; margin-bottom: 6px; }
+  .promises p { color: var(--muted); font-size: 14px; }
+
+  footer { background: var(--dark); color: #b8b4ad; padding: 64px 0 40px; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  footer img { height: 44px; margin-bottom: 16px; }
+  footer a:hover { color: #fff; }
+  footer .col { display: flex; flex-direction: column; gap: 8px; }
+
+  /* Overlays: product modal + bag drawer */
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 40; }
+  .scrim.on { opacity: 1; pointer-events: auto; }
+  .modal { position: fixed; z-index: 50; left: 50%; top: 50%; width: min(920px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; background: var(--paper); display: grid; grid-template-columns: 1fr 1fr; transform: translate(-50%, -46%); opacity: 0; pointer-events: none; transition: all .3s; }
+  .modal.on { transform: translate(-50%, -50%); opacity: 1; pointer-events: auto; }
+  .modal img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/5; }
+  .modal .body { padding: 40px; display: flex; flex-direction: column; }
+  .modal h3 { font-weight: 500; font-size: 26px; margin: 8px 0 4px; }
+  .modal .price { font-size: 18px; margin-bottom: 20px; }
+  .modal .desc { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+  .sizes { display: flex; gap: 8px; margin: 10px 0 28px; flex-wrap: wrap; }
+  .sizes button { width: 52px; height: 44px; border: 1px solid var(--line); font-size: 13px; }
+  .sizes button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .close { position: absolute; top: 14px; right: 16px; font-size: 26px; line-height: 1; z-index: 2; }
+  .note { margin-top: 16px; font-size: 12px; color: var(--muted); }
+
+  .drawer { position: fixed; z-index: 50; top: 0; right: 0; height: 100%; width: min(440px, 100%); background: var(--paper); transform: translateX(100%); transition: transform .35s ease; display: flex; flex-direction: column; }
+  .drawer.on { transform: none; }
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; border-bottom: 1px solid var(--line); }
+  .drawer-head .close { position: static; }
+  .drawer-body { flex: 1; overflow: auto; padding: 8px 24px 24px; }
+  .line { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .line img { width: 72px; height: 90px; object-fit: cover; }
+  .line small { color: var(--muted); display: block; }
+  .qty { display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; border: 1px solid var(--line); padding: 2px 10px; }
+  .remove { font-size: 12px; color: var(--muted); text-decoration: underline; align-self: start; }
+  .totals { padding: 20px 24px; border-top: 1px solid var(--line); font-size: 14px; }
+  .totals div { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .totals .grand { font-size: 17px; font-weight: 500; margin: 10px 0 18px; }
+  .totals .btn { width: 100%; text-align: center; }
+  .empty { padding: 60px 0; text-align: center; color: var(--muted); }
+
+  form label { display: block; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
+  form input, form textarea, form select { width: 100%; padding: 13px 14px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 15px; border-radius: 0; }
+  form input:focus, form textarea:focus { outline: 1px solid var(--ink); border-color: var(--ink); }
+  .cod { margin-top: 22px; padding: 16px; background: var(--bg); font-size: 13px; }
+  .done { text-align: center; padding: 64px 8px; }
+  .done img { width: 90px; margin: 0 auto 24px; }
+  .done h3 { font-weight: 500; font-size: 22px; margin-bottom: 10px; }
+  .done p { color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 860px) {
+    nav .links { display: none; }
+    .hero, .story .wrap, .modal { grid-template-columns: 1fr; }
+    .hero { min-height: 0; }
+    .hero-img { min-height: 62vh; }
+    .hero-text img { width: 130px; margin-bottom: 32px; }
+    .modal img { aspect-ratio: 1; }
+    .modal .body { padding: 28px 24px; }
+    .promises { grid-template-columns: 1fr; }
+    .promises div { border-right: 0; border-bottom: 1px solid var(--line); }
+    section { padding: 64px 0; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+    .wrap { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">Cash on delivery across Pakistan</div>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo"><img src="images/mark.png" alt="ON LOOP"></a>
+    <div class="links"><a href="#shop">Shop</a><a href="#story">Story</a><a href="#contact">Contact</a></div>
+    <button class="bag-btn" onclick="openBag()">Bag<span id="bag-count">0</span></button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-img" role="img" aria-label="ON LOOP hoodies"></div>
+  <div class="hero-text">
+    <img src="images/logo-white.png" alt="ON LOOP">
+    <h1>Made to be worn<br>on repeat.</h1>
+    <p>Heavyweight essentials, embroidered by hand and finished to a standard you can feel. Made in Pakistan.</p>
+    <div><a href="#shop" class="btn light">Shop the collection</a></div>
+  </div>
+</div>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">Collection 01</p><h2>The essentials</h2></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <img src="images/embroidery.jpg" alt="Embroidered ON LOOP mark">
+    <div>
+      <p class="eyebrow">The idea</p>
+      <h2>Three O's.<br>One looping idea.</h2>
+      <p>ON LOOP holds three O's, one in ON and two in LOOP. Together they form a triple-loop mark that stands for movement, longevity and the pieces you reach for again and again.</p>
+      <div class="pillars">
+        <div><span class="eyebrow">The name</span><span>Three O's become one visual rhythm.</span></div>
+        <div><span class="eyebrow">The craft</span><span>Every loop is formed in embroidery.</span></div>
+        <div><span class="eyebrow">The promise</span><span>Made to be worn on repeat.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="promises">
+  <div><h4>Cash on delivery</h4><p>Pay when your order arrives. No card needed.</p></div>
+  <div><h4>Nationwide shipping</h4><p>Delivered in 3–5 working days.</p></div>
+  <div><h4>Easy exchanges</h4><p>Size exchanges within 7 days of delivery.</p></div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div><img src="images/logo-white.png" alt="ON LOOP"><p>Made in Pakistan.</p></div>
+    <div class="col" id="contact-links"></div>
+  </div>
+  <div class="wrap" style="margin-top:48px;font-size:12px">© <span id="year"></span> ON LOOP</div>
+</footer>
+
+<!-- Overlays -->
+<div class="scrim" id="scrim" onclick="closeAll()"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head"><span class="eyebrow" id="drawer-title">Your bag</span><button class="close" onclick="closeAll()" aria-label="Close">×</button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="totals" id="totals"></div>
+</aside>
+
+<script src="products.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => `${SHOP.currency} ${n.toLocaleString("en-PK")}`;
+  const find = (id) => PRODUCTS.find((p) => p.id === id);
+
+  // ---------- Bag (kept in the browser between visits) ----------
+  let bag = [];
+  try { bag = JSON.parse(localStorage.getItem("onloop-bag")) || []; } catch {}
+  bag = bag.filter((l) => find(l.id));
+
+  function saveBag() {
+    try { localStorage.setItem("onloop-bag", JSON.stringify(bag)); } catch {}
+    $("bag-count").textContent = bag.reduce((n, l) => n + l.qty, 0);
+  }
+
+  function totals() {
+    const subtotal = bag.reduce((s, l) => s + find(l.id).price * l.qty, 0);
+    const free = SHOP.freeDeliveryOver && subtotal >= SHOP.freeDeliveryOver;
+    const delivery = bag.length && !free ? SHOP.deliveryFee : 0;
+    return { subtotal, delivery, total: subtotal + delivery };
+  }
+
+  // ---------- Shop grid ----------
+  let filter = "All";
+
+  function renderFilters() {
+    const cats = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
+    $("filters").innerHTML = cats
+      .map((c) => `<button class="${c === filter ? "on" : ""}" onclick="setFilter('${c}')">${c}</button>`)
+      .join("");
+  }
+
+  function setFilter(c) { filter = c; renderFilters(); renderGrid(); }
+
+  function renderGrid() {
+    $("grid").innerHTML = PRODUCTS
+      .filter((p) => filter === "All" || p.category === filter)
+      .map((p) => `
+        <button class="card ${p.soldOut ? "out" : ""}" onclick="openProduct('${p.id}')">
+          <div class="ph">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+            ${p.soldOut ? `<span class="tag">Sold out</span>` : p.badge ? `<span class="tag">${p.badge}</span>` : ""}
+          </div>
+          <h3>${p.name}</h3>
+          <div class="meta"><span>${p.colour}</span><b>${money(p.price)}</b></div>
+        </button>`)
+      .join("");
+  }
+
+  // ---------- Product modal ----------
+  let chosenSize = null;
+
+  function openProduct(id) {
+    const p = find(id);
+    chosenSize = p.sizes.length === 1 ? p.sizes[0] : null;
+    $("modal").innerHTML = `
+      <button class="close" onclick="closeAll()" aria-label="Close">×</button>
+      <img src="${p.image}" alt="${p.name}">
+      <div class="body">
+        <p class="eyebrow">${p.category}</p>
+        <h3>${p.name}</h3>
+        <p class="eyebrow" style="margin-bottom:16px">${p.colour}</p>
+        <p class="price">${money(p.price)}</p>
+        <p class="desc">${p.description}</p>
+        <p class="eyebrow">Size</p>
+        <div class="sizes">${p.sizes.map((s) => `<button onclick="pickSize(this,'${s}')" class="${s === chosenSize ? "on" : ""}">${s}</button>`).join("")}</div>
+        <button class="btn" id="add-btn" onclick="addToBag('${p.id}')" ${p.soldOut || !chosenSize ? "disabled" : ""}>
+          ${p.soldOut ? "Sold out" : chosenSize ? "Add to bag" : "Select a size"}
+        </button>
+        <p class="note">Cash on delivery · Delivered in 3–5 working days</p>
+      </div>`;
+    show("modal");
+  }
+
+  function pickSize(el, s) {
+    chosenSize = s;
+    el.parentNode.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === el));
+    $("add-btn").disabled = false;
+    $("add-btn").textContent = "Add to bag";
+  }
+
+  function addToBag(id) {
+    const line = bag.find((l) => l.id === id && l.size === chosenSize);
+    line ? line.qty++ : bag.push({ id, size: chosenSize, qty: 1 });
+    saveBag();
+    closeAll();
+    openBag();
+  }
+
+  // ---------- Bag drawer ----------
+  function openBag() { renderBag(); show("drawer"); }
+
+  function changeQty(i, d) {
+    bag[i].qty += d;
+    if (bag[i].qty < 1) bag.splice(i, 1);
+    saveBag(); renderBag();
+  }
+
+  function renderBag() {
+    $("drawer-title").textContent = "Your bag";
+    if (!bag.length) {
+      $("drawer-body").innerHTML = `<p class="empty">Your bag is empty.</p>`;
+      $("totals").innerHTML = `<button class="btn" onclick="closeAll()">Continue shopping</button>`;
+      return;
+    }
+    $("drawer-body").innerHTML = bag.map((l, i) => {
+      const p = find(l.id);
+      return `
+        <div class="line">
+          <img src="${p.image}" alt="">
+          <div>${p.name}<small>${p.colour} · ${l.size}</small>
+            <div class="qty"><button onclick="changeQty(${i},-1)">−</button>${l.qty}<button onclick="changeQty(${i},1)">+</button></div>
+          </div>
+          <div style="text-align:right">${money(p.price * l.qty)}</div>
+        </div>`;
+    }).join("");
+    $("totals").innerHTML = totalsHtml() + `<button class="btn" onclick="renderCheckout()">Checkout · Cash on delivery</button>`;
+  }
+
+  function totalsHtml() {
+    const t = totals();
+    return `
+      <div><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
+      <div><span>Delivery</span><span>${t.delivery ? money(t.delivery) : "Free"}</span></div>
+      <div class="grand"><span>Total (pay on delivery)</span><span>${money(t.total)}</span></div>`;
+  }
+
+  // ---------- Checkout ----------
+  function renderCheckout() {
+    $("drawer-title").textContent = "Delivery details";
+    $("drawer-body").innerHTML = `
+      <form id="order-form" onsubmit="placeOrder(event)">
+        <label>Full name</label><input name="name" required autocomplete="name">
+        <label>Phone (for delivery call)</label><input name="phone" required type="tel" placeholder="03XX XXXXXXX" pattern="[0-9+\\s-]{10,15}">
+        <label>Email (optional, for confirmation)</label><input name="email" type="email" autocomplete="email">
+        <label>City</label><input name="city" required autocomplete="address-level2">
+        <label>Full address</label><textarea name="address" rows="3" required autocomplete="street-address"></textarea>
+        <label>Notes (optional)</label><input name="notes">
+        <div class="cod"><b>Cash on delivery.</b> No card needed. We'll call to confirm before dispatch, and you pay the rider when it arrives.</div>
+      </form>`;
+    $("totals").innerHTML = totalsHtml() +
+      `<button class="btn" form="order-form" id="place-btn">Place order</button>
+       <p class="note" style="text-align:center"><a href="#" onclick="renderBag();return false" style="text-decoration:underline">Back to bag</a></p>`;
+  }
+
+  async function placeOrder(e) {
+    e.preventDefault();
+    const customer = Object.fromEntries(new FormData(e.target));
+    const t = totals();
+    const order = {
+      orderId: "OL-" + Date.now().toString().slice(-6),
+      ...customer,
+      items: bag.map((l) => `${find(l.id).name} (${find(l.id).colour}, ${l.size}) x${l.qty}`).join("; "),
+      ...t,
+    };
+
+    $("place-btn").disabled = true;
+    $("place-btn").textContent = "Placing order…";
+
+    if (SHOP.orderUrl) {
+      try {
+        // text/plain keeps this a "simple" request Google Apps Script accepts
+        await fetch(SHOP.orderUrl, { method: "POST", mode: "no-cors", body: JSON.stringify(order) });
+      } catch {
+        alert("Couldn't send your order. Please check your connection and try again.");
+        $("place-btn").disabled = false;
+        $("place-btn").textContent = "Place order";
+        return;
+      }
+    } else {
+      emailOrder(order);
+    }
+
+    bag = []; saveBag();
+    showConfirmation(order);
+  }
+
+  function orderText(o) {
+    return `New ON LOOP order ${o.orderId}\n\nName: ${o.name}\nPhone: ${o.phone}\nEmail: ${o.email || "-"}\nCity: ${o.city}\nAddress: ${o.address}\nNotes: ${o.notes || "-"}\n\nItems: ${o.items}\nTotal (COD): ${money(o.total)}`;
+  }
+
+  function emailOrder(o) {
+    location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent("Order " + o.orderId)}&body=${encodeURIComponent(orderText(o))}`;
+  }
+
+  function showConfirmation(o) {
+    $("drawer-title").textContent = "Order placed";
+    $("drawer-body").innerHTML = `
+      <div class="done">
+        <img src="images/mark.png" alt="">
+        <h3>Thank you, ${o.name.split(" ")[0]}.</h3>
+        <p>Your order <b>${o.orderId}</b> is in. We'll call ${o.phone} to confirm, then you'll pay <b>${money(o.total)}</b> in cash when it arrives.</p>
+      </div>`;
+    $("totals").innerHTML = (SHOP.whatsapp
+      ? `<a class="btn" style="margin-bottom:10px" target="_blank" href="https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(orderText(o))}">Also confirm on WhatsApp</a>`
+      : "") + `<button class="btn light" style="border:1px solid var(--ink);width:100%" onclick="closeAll()">Continue shopping</button>`;
+  }
+
+  // ---------- Overlays ----------
+  function show(id) { closeAll(); $(id).classList.add("on"); $("scrim").classList.add("on"); }
+  function closeAll() { ["modal", "drawer", "scrim"].forEach((id) => $(id).classList.remove("on")); }
+  document.addEventListener("keydown", (e) => e.key === "Escape" && closeAll());
+
+  // ---------- Contact links ----------
+  $("contact-links").innerHTML = [
+    `<a href="mailto:${SHOP.email}">${SHOP.email}</a>`,
+    SHOP.whatsapp && `<a href="https://wa.me/${SHOP.whatsapp}" target="_blank">WhatsApp</a>`,
+    SHOP.instagram && `<a href="${SHOP.instagram}" target="_blank">Instagram</a>`,
+  ].filter(Boolean).join("");
+  $("year").textContent = new Date().getFullYear();
+
+  renderFilters();
+  renderGrid();
+  saveBag();
+</script>
+</body>
+</html>
